@@ -1,0 +1,75 @@
+The answer has two parts: 1. Historical Reasons (Memory) and 2. Flexibility.
+
+1. 🧠 Memory Is Limited, Files Are Not
+When C was invented in the 1970s, computers had tiny amounts of RAM (memory). You might have a computer with 64KB (kilobytes) of RAM, but a file on a disk could be 1MB (megabytes).
+
+It was physically impossible to load the entire file into memory.
+
+The "tape" model (called streaming) was invented to solve this. It lets you work with a file of any size, even a 50GB video file on a computer with 8GB of RAM.
+
+With the "tape," you can say:
+
+Read the first 100 bytes.
+
+Process those 100 bytes.
+
+Read the next 100 bytes.
+
+Process them. ...and so on.
+
+You only ever need to hold a small chunk of the file in memory at one time.
+
+2. 🤸‍♂️ Flexibility
+The "tape" and the "finger" (fseek) give you total control.
+
+Want to read just the last 10 bytes of a file? fseek to the end, move back 10, and fread.
+
+Want to skip a 1GB introduction in a video file? fseek 1GB forward.
+
+Want to read a file, change one byte in the middle, and save it? fseek to that byte, fwrite one byte, and you're done.
+
+So, why do we use it?
+In our project, we are breaking the "streaming" rule. We are loading the entire file into memory at once.
+
+We are just using the "tape" functions for one simple trick:
+
+To find out how big the file is (fseek to end, ftell) so we know how much memory to malloc.
+
+Our method is simple and works great for small text files. But it would crash if you tried to give it a 20GB movie file. A "real" professional program would use the "tape" to read the movie chunk by chunk.The answer has two parts: 1. Historical Reasons (Memory) and 2. Flexibility.
+
+1. 🧠 Memory Is Limited, Files Are Not
+When C was invented in the 1970s, computers had tiny amounts of RAM (memory). You might have a computer with 64KB (kilobytes) of RAM, but a file on a disk could be 1MB (megabytes).
+
+It was physically impossible to load the entire file into memory.
+
+The "tape" model (called streaming) was invented to solve this. It lets you work with a file of any size, even a 50GB video file on a computer with 8GB of RAM.
+
+With the "tape," you can say:
+
+Read the first 100 bytes.
+
+Process those 100 bytes.
+
+Read the next 100 bytes.
+
+Process them. ...and so on.
+
+You only ever need to hold a small chunk of the file in memory at one time.
+
+2. 🤸‍♂️ Flexibility
+The "tape" and the "finger" (fseek) give you total control.
+
+Want to read just the last 10 bytes of a file? fseek to the end, move back 10, and fread.
+
+Want to skip a 1GB introduction in a video file? fseek 1GB forward.
+
+Want to read a file, change one byte in the middle, and save it? fseek to that byte, fwrite one byte, and you're done.
+
+So, why do we use it?
+In our project, we are breaking the "streaming" rule. We are loading the entire file into memory at once.
+
+We are just using the "tape" functions for one simple trick:
+
+To find out how big the file is (fseek to end, ftell) so we know how much memory to malloc.
+
+Our method is simple and works great for small text files. But it would crash if you tried to give it a 20GB movie file. A "real" professional program would use the "tape" to read the movie chunk by chunk.
